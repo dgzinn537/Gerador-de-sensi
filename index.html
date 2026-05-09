@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENSI VIP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:30px 15px;
+
+    background:
+    radial-gradient(circle at top,#8b5cf655,transparent 30%),
+    radial-gradient(circle at bottom,#7c3aed55,transparent 35%),
+    linear-gradient(135deg,#12071f,#1b0d2e,#14051d);
+
+}
+
+/* FUNDO */
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bg span{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:#ffffff22;
+    border-radius:50%;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100vh);
+    }
+}
+
+/* APP */
+
+.app{
+
+    width:100%;
+    max-width:390px;
+
+    padding:24px;
+
+    border-radius:30px;
+
+    background:rgba(23,15,40,0.92);
+
+    border:1px solid #ffffff10;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 0 50px #7c3aed66,
+    0 0 120px #8b5cf633;
+}
+
+/* TOPO */
+
+.top{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.logo{
+
+    font-size:34px;
+    font-weight:700;
+
+    background:linear-gradient(
+    90deg,
+    #ffffff,
+    #c4b5fd,
+    #8b5cf6
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.sub{
+    color:#b8a8d9;
+    margin-top:6px;
+    font-size:13px;
+}
+
+/* BUSCA */
+
+.label{
+    margin-bottom:10px;
+    color:#e5d9ff;
+    font-size:14px;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#1e1b2e;
+
+    font-size:15px;
+    font-weight:500;
+
+    box-shadow:
+    0 0 25px #ffffff25;
+}
+
+.search::placeholder{
+    color:#6b6280;
+}
+
+.search:focus{
+    box-shadow:
+    0 0 0 3px #8b5cf688,
+    0 0 30px #8b5cf655;
+}
+
+/* SUGESTÕES */
+
+.suggestions{
+
+    position:absolute;
+
+    width:100%;
+
+    margin-top:10px;
+
+    background:#211337;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    max-height:260px;
+
+    overflow-y:auto;
+
+    display:none;
+
+    border:1px solid #ffffff10;
+
+    z-index:10;
+}
+
+.suggestions::-webkit-scrollbar{
+    width:6px;
+}
+
+.suggestions::-webkit-scrollbar-thumb{
+    background:#8b5cf6;
+    border-radius:20px;
+}
+
+.suggestion{
+
+    padding:15px;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+    border-bottom:1px solid #ffffff08;
+}
+
+.suggestion:hover{
+    background:#8b5cf6;
+}
+
+/* BOTÃO */
+
+.btn{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+    90deg,
+    #7c3aed,
+    #8b5cf6,
+    #a855f7
+    );
+
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.25s;
+
+    box-shadow:
+    0 0 30px #8b5cf655;
+}
+
+.btn:hover{
+    transform:scale(1.02);
+}
+
+/* RESULTADO */
+
+.result{
+    margin-top:24px;
+    display:none;
+}
+
+.phone{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:20px;
+    font-weight:600;
+
+    margin-bottom:18px;
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+}
+
+.card{
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid #ffffff10;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(12px);
+
+    transition:0.25s;
+}
+
+.card:hover{
+
+    transform:translateY(-3px);
+
+    border:1px solid #8b5cf655;
+}
+
+.card h3{
+
+    color:#cdbdff;
+
+    font-size:12px;
+
+    font-weight:400;
+
+    margin-bottom:10px;
+}
+
+.card p{
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+.full{
+    grid-column:span 2;
+}
+
+.dpi{
+    color:#c084fc !important;
+}
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    color:#8d7fb2;
+
+    font-size:11px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="app">
+
+    <div class="top">
+
+        <div class="logo">
+            SENSI VIP
+        </div>
+
+        <div class="sub">
+            Gerador de Sensibilidade
+        </div>
+
+    </div>
+
+    <div class="label">
+        Buscar celular
+    </div>
+
+    <div class="search-box">
+
+        <input
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="Digite Samsung, iPhone, Xiaomi..."
+        autocomplete="off">
+
+        <div class="suggestions" id="suggestions"></div>
+
+    </div>
+
+    <button class="btn" onclick="gerarSensi()">
+        GERAR SENSIBILIDADE VIP
+    </button>
+
+    <div class="result" id="result">
+
+        <div class="phone" id="phoneName"></div>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>GERAL</h3>
+                <p id="geral"></p>
+            </div>
+
+            <div class="card">
+                <h3>RED DOT</h3>
+                <p id="red"></p>
+            </div>
+
+            <div class="card">
+                <h3>MIRA 2X</h3>
+                <p id="doisx"></p>
+            </div>
+
+            <div class="card">
+                <h3>MIRA 4X</h3>
+                <p id="quatrox"></p>
+            </div>
+
+            <div class="card">
+                <h3>AWM</h3>
+                <p id="awm"></p>
+            </div>
+
+            <div class="card">
+                <h3>DPI</h3>
+                <p class="dpi" id="dpi"></p>
+            </div>
+
+            <div class="card full">
+                <h3>BOTÃO DE TIRO</h3>
+                <p id="botao"></p>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            SENSI VIP © 2026
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const celulares = [
+
+"Samsung Galaxy A15",
+"Samsung Galaxy A25",
+"Samsung Galaxy A54",
+"Samsung Galaxy S23 Ultra",
+"Samsung Galaxy S24 Ultra",
+
+"iPhone 11",
+"iPhone 12",
+"iPhone 13",
+"iPhone 14 Pro Max",
+"iPhone 15 Pro Max",
+"iPhone 16 Pro Max",
+
+"Redmi Note 10",
+"Redmi Note 11",
+"Redmi Note 12",
+"Redmi Note 13",
+
+"POCO X3 Pro",
+"POCO X5 Pro",
+"POCO X6 Pro",
+
+"Moto G32",
+"Moto G54",
+"Moto G84",
+
+"ASUS ROG Phone 5",
+"ASUS ROG Phone 6",
+"ASUS ROG Phone 7",
+
+"OnePlus 12",
+"Google Pixel 8 Pro",
+"Xiaomi 14 Ultra"
+
+];
+
+const input = document.getElementById("searchInput");
+const suggestions = document.getElementById("suggestions");
+
+input.addEventListener("input", ()=>{
+
+    const value = input.value.toLowerCase();
+
+    suggestions.innerHTML = "";
+
+    if(value === ""){
+        suggestions.style.display = "none";
+        return;
+    }
+
+    const filtrados = celulares.filter(cel =>
+        cel.toLowerCase().includes(value)
+    );
+
+    filtrados.forEach(cel=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("suggestion");
+
+        div.innerText = cel;
+
+        div.onclick = ()=>{
+
+            input.value = cel;
+
+            suggestions.style.display = "none";
+        }
+
+        suggestions.appendChild(div);
+
+    });
+
+    suggestions.style.display =
+    filtrados.length ? "block" : "none";
+
+});
+
+function random(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarSensi(){
+
+    const modelo = input.value;
+
+    if(modelo.trim() === ""){
+        alert("Digite um celular");
+        return;
+    }
+
+    let premium =
+
+    modelo.includes("Ultra") ||
+    modelo.includes("ROG") ||
+    modelo.includes("Pro") ||
+    modelo.includes("iPhone 15") ||
+    modelo.includes("iPhone 16");
+
+    document.getElementById("phoneName")
+    .innerText = modelo;
+
+    document.getElementById("geral")
+    .innerText = premium ? random(190,200) : random(145,185);
+
+    document.getElementById("red")
+    .innerText = random(130,200);
+
+    document.getElementById("doisx")
+    .innerText = random(110,180);
+
+    document.getElementById("quatrox")
+    .innerText = random(90,170);
+
+    document.getElementById("awm")
+    .innerText = random(20,75);
+
+    document.getElementById("dpi")
+    .innerText = premium ? random(700,800) : random(500,680);
+
+    document.getElementById("botao")
+    .innerText = random(52,88) + "%";
+
+    document.getElementById("result")
+    .style.display = "block";
+}
+
+/* PARTÍCULAS */
+
+for(let i=0;i<60;i++){
+
+    let star = document.createElement("span");
+
+    star.style.left = Math.random()*100 + "%";
+
+    star.style.animationDuration =
+    (5 + Math.random()*10) + "s";
+
+    star.style.opacity = Math.random();
+
+    document.getElementById("bg")
+    .appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
